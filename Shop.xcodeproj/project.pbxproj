@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		657484722FC6138B00700BD2 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 657484712FC6138B00700BD2 /* SnapKit */; };
+		65F91A2C2FACE0CC00707BDB /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 65F91A2B2FACE0CC00707BDB /* RxCocoa */; };
+		65F91A2E2FACE0CC00707BDB /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 65F91A2D2FACE0CC00707BDB /* RxSwift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		650FDBED2F9660D7008B212D /* Shop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +42,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				657484722FC6138B00700BD2 /* SnapKit in Frameworks */,
+				65F91A2E2FACE0CC00707BDB /* RxSwift in Frameworks */,
+				65F91A2C2FACE0CC00707BDB /* RxCocoa in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +87,9 @@
 			);
 			name = Shop;
 			packageProductDependencies = (
+				65F91A2B2FACE0CC00707BDB /* RxCocoa */,
+				65F91A2D2FACE0CC00707BDB /* RxSwift */,
+				657484712FC6138B00700BD2 /* SnapKit */,
 			);
 			productName = Shop;
 			productReference = 650FDBED2F9660D7008B212D /* Shop.app */;
@@ -91,7 +103,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2630;
+				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					650FDBEC2F9660D7008B212D = {
 						CreatedOnToolsVersion = 26.3;
@@ -107,6 +119,10 @@
 			);
 			mainGroup = 650FDBE42F9660D7008B212D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				65F91A2A2FACE0CC00707BDB /* XCRemoteSwiftPackageReference "RxSwift" */,
+				657484702FC6138B00700BD2 /* XCRemoteSwiftPackageReference "SnapKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 650FDBEE2F9660D7008B212D /* Products */;
 			projectDirPath = "";
@@ -148,9 +164,9 @@
 				DEVELOPMENT_TEAM = L7KBJBZD93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Shop/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -180,9 +196,9 @@
 				DEVELOPMENT_TEAM = L7KBJBZD93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Shop/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -261,6 +277,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -318,6 +335,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -345,6 +363,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		657484702FC6138B00700BD2 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+		65F91A2A2FACE0CC00707BDB /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.10.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		657484712FC6138B00700BD2 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 657484702FC6138B00700BD2 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		65F91A2B2FACE0CC00707BDB /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65F91A2A2FACE0CC00707BDB /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		65F91A2D2FACE0CC00707BDB /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65F91A2A2FACE0CC00707BDB /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 650FDBE52F9660D7008B212D /* Project object */;
 }
