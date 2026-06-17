@@ -68,20 +68,17 @@ final class ProductsView: UIView {
         
         backgroundColor = .systemBackground
         
-        addSubview()
-        setupConstraints()
+        setupUI()
     }
     
     required init?(coder: NSCoder) { fatalError() }
     
     //MARK: - Setup
     
-    private func addSubview() {
+    private func setupUI() {
         [filterProductsCollectionView,productsCollectionView, cartButton, badgeLabel]
             .forEach { addSubview($0) }
-    }
-    
-    private func setupConstraints() {
+        
         filterProductsCollectionView.snp.makeConstraints { make in
             make.top.equalTo(safeAreaLayoutGuide)
             make.leading.trailing.equalToSuperview()

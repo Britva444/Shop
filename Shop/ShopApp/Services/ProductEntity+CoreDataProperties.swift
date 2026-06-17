@@ -12,6 +12,7 @@ extension ProductEntity {
     @NSManaged public var price: Double
     @NSManaged public var title: String?
     @NSManaged public var quantity: Int32
+    @NSManaged public var filename: String?
 
 }
 

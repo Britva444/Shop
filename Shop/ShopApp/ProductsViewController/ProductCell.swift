@@ -5,7 +5,7 @@ import RxCocoa
 
 final class ProductCell: UICollectionViewCell {
     
-    //MARK: - ProductsIdCell
+    //MARK: - ID
     
     static let id = "ProductCell"
     
@@ -32,7 +32,7 @@ final class ProductCell: UICollectionViewCell {
         let l = UILabel()
         l.font = .systemFont(ofSize: 14, weight: .semibold)
         l.textAlignment = .left
-        l.numberOfLines = 2
+        l.numberOfLines = 1
         l.textColor = .black
         return l
     }()
@@ -46,7 +46,7 @@ final class ProductCell: UICollectionViewCell {
     }()
     
     private let addButton: UIButton = {
-        let b = UIButton()
+        let b = UIButton(type: .system)
         b.setTitle("+", for: .normal)
         b.titleLabel?.font = .systemFont(ofSize: 20, weight: .medium)
         b.contentHorizontalAlignment = .center
@@ -58,7 +58,7 @@ final class ProductCell: UICollectionViewCell {
     }()
     
     private let decrementButton: UIButton = {
-        let b = UIButton()
+        let b = UIButton(type: .system)
         b.setTitle("-", for: .normal)
         b.titleLabel?.font = .systemFont(ofSize: 20, weight: .medium)
         b.contentHorizontalAlignment = .center
@@ -96,14 +96,14 @@ final class ProductCell: UICollectionViewCell {
         bindButtons()
     }
     
-    required init?(coder: NSCoder) {fatalError()}
+    required init?(coder: NSCoder) { fatalError() }
     
     //MARK: - SetupUI
     
     private func setupUI() {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 18
-        [productImageView, titleLabel, priceLabel, stack].forEach { addSubview($0) }
+        [productImageView, titleLabel, priceLabel, stack].forEach { contentView.addSubview($0) }
         
         productImageView.snp.makeConstraints { make in
             make.leading.trailing.equalToSuperview().inset(12)

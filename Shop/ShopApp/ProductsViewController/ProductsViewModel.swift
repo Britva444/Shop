@@ -32,7 +32,6 @@ final class ProductsViewModel {
     }
     
     func loadProducts() {
-        
         Task {
             do {
                 let products = try await ApiManager.shared.fetchProducts()
