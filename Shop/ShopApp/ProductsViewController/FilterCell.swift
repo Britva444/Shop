@@ -3,7 +3,7 @@ import SnapKit
 
 final class FilterCell: UICollectionViewCell {
     
-    //MARK: - FilterIdCell
+    //MARK: - ID
     
     static let id = "FilterCell"
     
@@ -49,7 +49,7 @@ final class FilterCell: UICollectionViewCell {
         }
     }
     
-    //MARK: - Configuration
+    //MARK: - Configure
     
     func configure(filter: FilterType, isActive: Bool) {
         titleLabel.text = filter.rawValue

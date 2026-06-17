@@ -52,6 +52,7 @@ final class CoreDataManager {
             let item = ProductEntity(context: context)
             item.title = product.title
             item.price = product.price
+            item.filename = product.filename
             item.quantity = 1
         }
         saveContext()

@@ -33,13 +33,26 @@ final class ProductsViewController: UIViewController {
         viewModel.loadProducts()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        viewModel.refreshCartCount()
+        rootView.productsCollectionView.reloadData()
+    }
+    
     //MARK: - Navigation
     
     private func setupNavigation() {
         title = "Shop"
-        navigationController?.navigationBar.titleTextAttributes = [
-            .font: UIFont.systemFont(ofSize: 26, weight: .medium)
+        
+        let apperance = UINavigationBarAppearance()
+        apperance.backgroundColor = .white
+        apperance.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 25, weight: .medium),
+                                         .foregroundColor: UIColor.black
         ]
+        
+        navigationController?.navigationBar.standardAppearance = apperance
+        navigationController?.navigationBar.scrollEdgeAppearance = apperance
         
         rootView.cartButton.rx.tap
             .subscribe(onNext: { [weak self] in
@@ -57,7 +70,7 @@ final class ProductsViewController: UIViewController {
         rootView.productsCollectionView.delegate = self
     }
     
-    //MARK: - Bind ViewModel
+    //MARK: - Binding
     
     private func bindViewModel() {
         
@@ -118,23 +131,20 @@ final class ProductsViewController: UIViewController {
 //MARK: - CollectionDataSource
 
 extension ProductsViewController: UICollectionViewDataSource {
-    func collectionView(_ collectionView: UICollectionView,
-                        numberOfItemsInSection section: Int) -> Int {
+    
+    func collectionView(_ collectionView: UICollectionView,numberOfItemsInSection section: Int) -> Int {
         collectionView === rootView.filterProductsCollectionView ? FilterType.allCases.count : products.count
     }
     
-    func collectionView(_ collectionView: UICollectionView,
-                        cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if collectionView === rootView.filterProductsCollectionView {
-            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCell.id,
-                                                          for: indexPath) as! FilterCell
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCell.id, for: indexPath) as? FilterCell else { return UICollectionViewCell() }
             cell.configure(filter: FilterType.allCases[indexPath.item],
                            isActive: activeFilter == FilterType.allCases[indexPath.item])
             return cell
         }
         
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ProductCell.id,
-                                                      for: indexPath) as! ProductCell
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ProductCell.id, for: indexPath) as? ProductCell else { return UICollectionViewCell()  }
         let product = products[indexPath.item]
         cell.configure(with: product, quantity: viewModel.quantityInCart(for: product))
         
@@ -147,7 +157,9 @@ extension ProductsViewController: UICollectionViewDataSource {
 //MARK: - CollectionViewDelegate
 
 extension ProductsViewController: UICollectionViewDelegate {
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+    
+    func collectionView(_ collectionView: UICollectionView,
+                        didSelectItemAt indexPath: IndexPath) {
         guard collectionView === rootView.filterProductsCollectionView else { return }
         self.viewModel.toggleFilter(FilterType.allCases[indexPath.item])
     }
@@ -156,7 +168,10 @@ extension ProductsViewController: UICollectionViewDelegate {
 //MARK: - CollectionFlowLayout
 
 extension ProductsViewController: UICollectionViewDelegateFlowLayout {
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+    
+    func collectionView(_ collectionView: UICollectionView,
+                        layout collectionViewLayout: UICollectionViewLayout,
+                        sizeForItemAt indexPath: IndexPath) -> CGSize {
         
         if collectionView === rootView.filterProductsCollectionView {
             return CGSize(width: 120, height: 40)
