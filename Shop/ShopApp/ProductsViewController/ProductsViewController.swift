@@ -47,8 +47,9 @@ final class ProductsViewController: UIViewController {
         
         let apperance = UINavigationBarAppearance()
         apperance.backgroundColor = .white
-        apperance.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 25, weight: .medium),
-                                         .foregroundColor: UIColor.black
+        apperance.titleTextAttributes = [
+            .font: UIFont.systemFont(ofSize: 25, weight: .medium),
+            .foregroundColor: UIColor.black
         ]
         
         navigationController?.navigationBar.standardAppearance = apperance
@@ -138,13 +139,19 @@ extension ProductsViewController: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if collectionView === rootView.filterProductsCollectionView {
-            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCell.id, for: indexPath) as? FilterCell else { return UICollectionViewCell() }
-            cell.configure(filter: FilterType.allCases[indexPath.item],
-                           isActive: activeFilter == FilterType.allCases[indexPath.item])
+            guard let cell = collectionView.dequeueReusableCell(
+                withReuseIdentifier: FilterCell.id,
+                for: indexPath) as? FilterCell else { return UICollectionViewCell() }
+            
+            cell.configure(
+                filter: FilterType.allCases[indexPath.item],
+                isActive: activeFilter == FilterType.allCases[indexPath.item])
             return cell
         }
         
-        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ProductCell.id, for: indexPath) as? ProductCell else { return UICollectionViewCell()  }
+        guard let cell = collectionView.dequeueReusableCell(
+            withReuseIdentifier: ProductCell.id,
+            for: indexPath) as? ProductCell else { return UICollectionViewCell()  }
         let product = products[indexPath.item]
         cell.configure(with: product, quantity: viewModel.quantityInCart(for: product))
         

@@ -8,21 +8,21 @@ final class ProductsViewModel {
     
     public let selectedFilter = BehaviorRelay<FilterType?>(value: nil)
     public let filteredProduct: Observable<[Product]>
-    
     public let cartCount: BehaviorRelay<Int>
     
     private let allProduct = BehaviorRelay<[Product]>(value: [])
-    
     private let bag = DisposeBag()
     
     //MARK: - Init
     
     init() {
-        
         cartCount = BehaviorRelay<Int>(value: CoreDataManager.shared.totalCartCount())
         
         filteredProduct = Observable
-            .combineLatest(allProduct, selectedFilter) { products, filter -> [Product] in
+            .combineLatest(
+                allProduct,
+                selectedFilter
+            ) { products, filter -> [Product] in
                 guard let filter = filter else { return products }
                 
                 return products.filter { product in
