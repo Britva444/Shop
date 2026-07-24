@@ -13,6 +13,7 @@ final class ProductCell: UICollectionViewCell {
     
     let addTapped = PublishRelay<Void>()
     let decrementTapped = PublishRelay<Void>()
+    
     var bag = DisposeBag()
     
     private var imageTask: Task<Void, Never>?
