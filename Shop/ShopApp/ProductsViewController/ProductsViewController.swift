@@ -18,16 +18,17 @@ final class ProductsViewController: UIViewController {
         view as! ProductsView
     }
     
+    //MARK: - Lifecycle
+    
     override func loadView() {
         view = ProductsView()
     }
-    
-    //MARK: - Lifecycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupNavigation()
+        buttonTransition()
         setupCollections()
         bindViewModel()
         viewModel.loadProducts()
@@ -54,10 +55,18 @@ final class ProductsViewController: UIViewController {
         
         navigationController?.navigationBar.standardAppearance = apperance
         navigationController?.navigationBar.scrollEdgeAppearance = apperance
-        
+    }
+    
+    private func buttonTransition() { ///Лучше создать отдельный класс роутер для перехода
         rootView.cartButton.rx.tap
             .subscribe(onNext: { [weak self] in
                 self?.openCart()
+            })
+            .disposed(by: bag)
+        
+        rootView.searchButton.rx.tap
+            .subscribe(onNext: { [weak self] in
+                self?.openPhoto()
             })
             .disposed(by: bag)
     }
@@ -124,9 +133,15 @@ final class ProductsViewController: UIViewController {
     
     //MARK: - Transition
     
+    ///Можно сделать общий метод или создать перечисление
     private func openCart() {
         navigationController?.pushViewController(CartViewController(), animated: true)
     }
+    
+    private func openPhoto() {
+        navigationController?.pushViewController(PhotoViewController(), animated: true)
+    }
+    
 }
 
 //MARK: - CollectionDataSource

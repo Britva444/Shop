@@ -28,7 +28,7 @@ final class CartView: UIView {
         b.setTitle("Place an order", for: .normal)
         b.titleLabel?.font = .systemFont(ofSize: 20, weight: .medium)
         b.backgroundColor = .gray
-        b.layer.cornerRadius = 14
+        b.layer.cornerRadius = 20
         return b
     }()
     
@@ -44,7 +44,7 @@ final class CartView: UIView {
     
     required init?(coder: NSCoder) {fatalError()}
     
-    //MARK: - Setup
+    //MARK: - SetupUI
     
     private func setupUI() {
         [tableView, totalPrice, checkoutButton].forEach { addSubview($0) }

@@ -6,9 +6,9 @@ final class ProductsViewModel {
     
     //MARK: - Properties
     
-    public let selectedFilter = BehaviorRelay<FilterType?>(value: nil)
-    public let filteredProduct: Observable<[Product]>
-    public let cartCount: BehaviorRelay<Int>
+    let selectedFilter = BehaviorRelay<FilterType?>(value: nil)
+    let filteredProduct: Observable<[Product]>
+    let cartCount: BehaviorRelay<Int>
     
     private let allProduct = BehaviorRelay<[Product]>(value: [])
     private let bag = DisposeBag()

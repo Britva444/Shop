@@ -1,10 +1,3 @@
-//
-//  AppDelegate.swift
-//  Shop
-//
-//  Created by Maxim Borisov on 20.04.2026.
-//
-
 import UIKit
 import CoreData
 

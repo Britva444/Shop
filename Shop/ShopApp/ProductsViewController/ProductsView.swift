@@ -47,9 +47,22 @@ final class ProductsView: UIView {
         return b
     }()
     
+    //MARK: - Search Button
+    
+    let searchButton: UIButton = {
+        let b = UIButton(type: .system)
+        b.setImage(UIImage(systemName: "magnifyingglass"), for: .normal)
+        b.tintColor = .white
+        b.backgroundColor = .lightGray
+        b.layer.cornerRadius = 25
+        b.alpha = 0.9
+        b.clipsToBounds = true
+        return b
+    }()
+    
     //MARK: - Badge
     
-    let badgeLabel: UILabel = {
+    private let badgeLabel: UILabel = {
         let l = UILabel()
         l.font = UIFont.systemFont(ofSize: 10, weight: .bold)
         l.backgroundColor = .systemRed
@@ -76,7 +89,7 @@ final class ProductsView: UIView {
     //MARK: - Setup
     
     private func setupUI() {
-        [filterProductsCollectionView,productsCollectionView, cartButton, badgeLabel]
+        [filterProductsCollectionView, productsCollectionView, searchButton, cartButton, badgeLabel]
             .forEach { addSubview($0) }
         
         filterProductsCollectionView.snp.makeConstraints { make in
@@ -89,6 +102,13 @@ final class ProductsView: UIView {
             make.top.equalTo(filterProductsCollectionView.snp.bottom).offset(8)
             make.leading.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
+        }
+        
+        searchButton.snp.makeConstraints { make in
+            make.leading.equalToSuperview().inset(12)
+            make.bottom.equalTo(safeAreaLayoutGuide)
+            make.height.equalTo(60)
+            make.width.equalTo(100)
         }
         
         cartButton.snp.makeConstraints { make in
@@ -118,5 +138,5 @@ extension ProductsView {
     }
 }
 
-    
-    
+
+
